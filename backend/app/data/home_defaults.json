@@ -1,0 +1,25 @@
+{
+  "_note": "Starting points for daily check-ins. Every rate here is an UNVERIFIED PLACEHOLDER (docs/UNVERIFIED.md) that Carbon Aura replaces with YOUR OWN rate as soon as a bill or two refills let it calibrate. Appliance watts reuse appliances.json where possible.",
+  "burner": {"lpg_kg_per_hour": 0.16, "png_scm_per_hour": 0.21, "quality": "unverified",
+             "note": "Placeholder rate for one domestic burner on a medium flame. Calibrated from your refills (kg between two refills ÷ cooking minutes you logged) once you have two."},
+  "waste_kg_per_person_day": {"value": 0.4, "quality": "unverified", "note": "Placeholder household waste per person per day; weigh a week's bin to replace it."},
+  "meal_minutes": [0, 10, 20, 30, 45, 60, 90],
+  "appliance_hours": [0, 1, 2, 4, 6, 8, 10, 12],
+  "waste_levels": {"less": 0.5, "usual": 1.0, "more": 1.5},
+  "default_home": {
+    "household": 2,
+    "goal_pct": 0.10,
+    "cooking": {"fuel": "lpg", "meals": [
+      {"id": "breakfast", "label": "Breakfast", "usual_min": 15},
+      {"id": "lunch", "label": "Lunch", "usual_min": 30},
+      {"id": "dinner", "label": "Dinner", "usual_min": 30}]},
+    "appliances": [
+      {"id": "ac", "label": "Air conditioner", "watts": 1500, "duty": 0.7, "usual_hours": 4},
+      {"id": "fans", "label": "Ceiling fans (2)", "watts": 150, "duty": 1.0, "usual_hours": 8},
+      {"id": "fridge", "label": "Fridge", "watts": 150, "duty": 0.4, "usual_hours": 24},
+      {"id": "lights", "label": "Lights", "watts": 60, "duty": 1.0, "usual_hours": 5},
+      {"id": "laptop", "label": "Laptop + chargers", "watts": 60, "duty": 1.0, "usual_hours": 6},
+      {"id": "geyser", "label": "Water heater (geyser)", "watts": 2000, "duty": 1.0, "usual_hours": 0.5}],
+    "waste": {"composting": false}
+  }
+}

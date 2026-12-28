@@ -1,0 +1,97 @@
+{
+  "name": "Carbon Aura – Bill Email (read locally, no AI)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "includeSpamTrash": false,
+          "q": "=has:attachment filename:pdf {subject:bill subject:electricity subject:utility subject:BESCOM subject:LPG subject:cylinder subject:Indane subject:\"HP Gas\" subject:Bharatgas subject:PNG subject:\"GAIL Gas\" subject:IGL subject:MGL}",
+          "readStatus": "both"
+        },
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d1487e71-2ad4-4c3a-91fa-581dcd19e016",
+      "name": "Gmail Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Hand the PDF to Carbon Aura's own reader. Only the attachment and the Gmail message id are sent; nothing goes to an AI service.\nconst out = [];\nconst items = $input.all();\nfor (let i = 0; i < items.length; i++) {\n  const buffer = await this.helpers.getBinaryDataBuffer(i, 'attachment_0');\n  out.push({ json: { pdf_base64: buffer.toString('base64'), kind: 'auto', source_ref: String(items[i].json.id ?? '') }, pairedItem: { item: i } });\n}\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5fcc05e4-d69b-413a-8f22-fbb62d649b75",
+      "name": "Attach PDF for Carbon Aura"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/ingest/bill-pdf",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "5ac6f30d-c79f-4068-811f-7f8d1a6d03c1",
+      "name": "Send to Carbon Aura"
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Attach PDF for Carbon Aura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach PDF for Carbon Aura": {
+      "main": [
+        [
+          {
+            "node": "Send to Carbon Aura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false
+}

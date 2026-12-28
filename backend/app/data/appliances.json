@@ -1,0 +1,15 @@
+{
+  "_note": "All wattages and duty cycles are UNVERIFIED PLACEHOLDERS until the team sources or measures them. 75 W for a fan is also an assumed placeholder.",
+  "appliances": [
+    {"id": "ceiling_fan", "label": "Ceiling fan", "category": "fan", "watts": 75, "note": "assumed placeholder"},
+    {"id": "tube_fluorescent", "label": "Fluorescent tube light", "category": "lighting", "watts": 40, "note": "placeholder"},
+    {"id": "led_tube", "label": "LED tube light", "category": "lighting", "watts": 20, "note": "placeholder"},
+    {"id": "split_ac_1_5t", "label": "Split AC, 1.5 ton", "category": "ac", "watts": 1500, "duty_cycle": 0.7, "note": "placeholder watts and compressor duty cycle"},
+    {"id": "desktop_pc", "label": "Desktop PC + monitor", "category": "computing", "watts": 100, "note": "placeholder"},
+    {"id": "projector", "label": "Projector", "category": "computing", "watts": 250, "note": "placeholder"},
+    {"id": "iot_bench", "label": "IoT lab bench (boards, soldering, supply)", "category": "lab", "watts": 60, "note": "placeholder"},
+    {"id": "server_rack", "label": "Server rack", "category": "server", "watts": 2000, "note": "placeholder"},
+    {"id": "water_cooler", "label": "Water cooler", "category": "kitchen", "watts": 500, "duty_cycle": 0.5, "note": "placeholder watts and duty cycle"},
+    {"id": "commercial_fridge", "label": "Commercial fridge", "category": "kitchen", "watts": 400, "duty_cycle": 0.4, "note": "placeholder watts and duty cycle"}
+  ]
+}

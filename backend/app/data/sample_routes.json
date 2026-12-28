@@ -1,0 +1,232 @@
+{
+  "_note": "SAMPLE common routes for the demo student, matching sample_personal.json. Journey log entries and daily targets are SAMPLE activity. The home routine and its check-ins are SAMPLE too.",
+  "routes": [
+    {
+      "id": "home_college",
+      "name": "Home → College",
+      "origin": "Home",
+      "destination": "College",
+      "outbound": [
+        {
+          "mode": "two_wheeler",
+          "factor_id": "twowheeler_motorcycle_lt125",
+          "km": 7
+        }
+      ],
+      "weekdays": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exceptions": [
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "home_internship",
+      "name": "Home → Internship",
+      "origin": "Home",
+      "destination": "Internship",
+      "outbound": [
+        {
+          "mode": "walk",
+          "km": 0.8
+        },
+        {
+          "mode": "metro",
+          "factor_id": "metro_india",
+          "km": 11
+        }
+      ],
+      "weekdays": [
+        4
+      ]
+    },
+    {
+      "id": "town_bus",
+      "name": "Weekend bus into town",
+      "origin": "Home",
+      "destination": "Town",
+      "outbound": [
+        {
+          "mode": "bus",
+          "factor_id": "bus_intracity",
+          "km": 9
+        }
+      ],
+      "weekdays": [
+        5
+      ]
+    },
+    {
+      "id": "friday_cab",
+      "name": "Cab to the market",
+      "origin": "Home",
+      "destination": "Market",
+      "outbound": [
+        {
+          "mode": "cab",
+          "factor_id": "car_petrol_hatchback_lt1400",
+          "km": 14,
+          "occupancy": 2
+        }
+      ],
+      "weekdays": [
+        6
+      ],
+      "frequency": "alternate_weeks",
+      "starts": "2026-05-03"
+    }
+  ],
+  "holidays": [
+    "2026-11-01"
+  ],
+  "journeys": [
+    {
+      "day": "2026-10-26",
+      "route_id": "home_college",
+      "status": "confirmed"
+    },
+    {
+      "day": "2026-10-28",
+      "route_id": "home_college",
+      "status": "corrected",
+      "legs": [
+        {
+          "mode": "bus",
+          "factor_id": "bus_intracity",
+          "km": 7
+        }
+      ]
+    },
+    {
+      "day": "2026-10-23",
+      "route_id": "home_internship",
+      "status": "not_taken"
+    },
+    {
+      "day": "2026-10-24",
+      "route_id": "town_bus",
+      "status": "confirmed"
+    }
+  ],
+  "targets": [
+    {
+      "day": "2026-10-24",
+      "done": 3,
+      "of": 3
+    },
+    {
+      "day": "2026-10-25",
+      "done": 3,
+      "of": 3
+    },
+    {
+      "day": "2026-10-26",
+      "done": 2,
+      "of": 3
+    },
+    {
+      "day": "2026-10-27",
+      "done": 3,
+      "of": 4
+    },
+    {
+      "day": "2026-10-28",
+      "done": 4,
+      "of": 4
+    }
+  ],
+  "home": {
+    "household": 2,
+    "goal_pct": 0.1,
+    "cooking": {
+      "fuel": "lpg",
+      "meals": [
+        {
+          "id": "breakfast",
+          "label": "Breakfast",
+          "usual_min": 10
+        },
+        {
+          "id": "dinner",
+          "label": "Dinner",
+          "usual_min": 30
+        }
+      ]
+    },
+    "appliances": [
+      {
+        "id": "fans",
+        "label": "Ceiling fan",
+        "watts": 75,
+        "duty": 1.0,
+        "usual_hours": 10
+      },
+      {
+        "id": "fridge",
+        "label": "Fridge",
+        "watts": 150,
+        "duty": 0.4,
+        "usual_hours": 24
+      },
+      {
+        "id": "lights",
+        "label": "Lights",
+        "watts": 40,
+        "duty": 1.0,
+        "usual_hours": 5
+      },
+      {
+        "id": "laptop",
+        "label": "Laptop + chargers",
+        "watts": 60,
+        "duty": 1.0,
+        "usual_hours": 6
+      },
+      {
+        "id": "ac",
+        "label": "Air conditioner",
+        "watts": 1500,
+        "duty": 0.7,
+        "usual_hours": 0.5
+      }
+    ],
+    "waste": {
+      "composting": false
+    }
+  },
+  "checkins": {
+    "from": "2026-10-17",
+    "to": "2026-10-28",
+    "ac_hours": [
+      0,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "dinner_min": [
+      30,
+      45,
+      30,
+      20,
+      30,
+      30,
+      45,
+      30,
+      30,
+      20,
+      30,
+      30
+    ]
+  }
+}

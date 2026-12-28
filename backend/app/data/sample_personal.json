@@ -1,0 +1,19 @@
+{
+  "_note": "SAMPLE DATA. A made-up student profile for the demo; not a real person. Activity amounts are illustrative inputs, not emission factors.",
+  "profile": {"name": "Sample student (shared flat, Bengaluru)"},
+  "months": [
+    {"period": "2026-05", "kwh": 182, "kwh_provenance": "measured", "bill_inr": null, "cab_days": 1.5, "lpg_kg": 4.7, "waste_kg": 12},
+    {"period": "2026-06", "kwh": 168, "kwh_provenance": "measured", "bill_inr": null, "cab_days": 1, "lpg_kg": 4.7, "waste_kg": 12},
+    {"period": "2026-07", "kwh": 141, "kwh_provenance": "entered",  "bill_inr": null, "cab_days": 1, "lpg_kg": 4.7, "waste_kg": 11},
+    {"period": "2026-08", "kwh": 138, "kwh_provenance": "measured", "bill_inr": null, "cab_days": 0.5, "lpg_kg": 4.7, "waste_kg": 11},
+    {"period": "2026-09", "kwh": 129, "kwh_provenance": "entered", "bill_inr": null, "cab_days": 0.5, "lpg_kg": 4.2, "waste_kg": 10},
+    {"period": "2026-10", "kwh": 121, "kwh_provenance": "measured",  "bill_inr": null, "cab_days": 0.5, "lpg_kg": 4.2, "waste_kg": 10}
+  ],
+  "commute": [
+    {"id": "commute_bike", "label": "Bike to college", "mode": "two_wheeler", "factor_id": "twowheeler_motorcycle_lt125", "one_way_km": 7, "days_per_week": 4, "occupancy": 1},
+    {"id": "commute_metro", "label": "Metro to internship", "mode": "metro", "factor_id": "metro_india", "one_way_km": 11, "days_per_week": 1, "occupancy": 1},
+    {"id": "weekend_bus", "label": "Bus into town", "mode": "bus", "factor_id": "bus_intracity", "one_way_km": 9, "days_per_week": 1, "occupancy": 1}
+  ],
+  "markers": [{"action_id": "ac_24", "period": "2026-08"}, {"action_id": "share_cabs", "period": "2026-08"}],
+  "cab": {"id": "cab_rides", "label": "Cab rides", "mode": "cab", "factor_id": "car_petrol_hatchback_lt1400", "one_way_km": 14, "occupancy": 2}
+}

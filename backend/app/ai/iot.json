@@ -1,0 +1,15 @@
+{
+  "_note": "IoT lab parts catalog. Every wattage is an UNVERIFIED PLACEHOLDER (typical active draw, not measured).",
+  "parts": [
+    {"id": "arduino_uno", "label": "Arduino Uno (running)", "watts": 0.25},
+    {"id": "esp32", "label": "ESP32 with Wi-Fi on", "watts": 0.5},
+    {"id": "rpi4", "label": "Raspberry Pi 4", "watts": 4},
+    {"id": "sensors", "label": "Sensor set (breadboard)", "watts": 0.2},
+    {"id": "servo", "label": "Servo motor (moving)", "watts": 1.5},
+    {"id": "lcd", "label": "16×2 LCD with backlight", "watts": 0.2},
+    {"id": "soldering", "label": "Soldering iron", "watts": 40},
+    {"id": "bench_psu", "label": "Bench power supply", "watts": 10},
+    {"id": "laptop", "label": "Student laptop", "watts": 45},
+    {"id": "printer3d", "label": "3D printer", "watts": 120}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "_note": "EcoPoints and garden thresholds are APP RULES for motivation, not emissions numbers. Savings shown next to a habit are ESTIMATES from the engine (route swaps use sourced factors; % habits reuse the unverified placeholder percentages in actions.json). Completing a habit never changes your recorded footprint.",
+  "rules": {
+    "points_per_completed_target": 10,
+    "verified_bonus_per_target": 2,
+    "all_targets_bonus": 5,
+    "min_targets": 3,
+    "max_targets": 5,
+    "streak_bonus_per_day": 2,
+    "streak_bonus_max_days": 5,
+    "short_leg_km": 3,
+    "short_leg_km_note": "Placeholder: legs up to this many km are suggested for walking or cycling."
+  },
+  "garden_stages": [
+    {"points": 0, "name": "Seed", "unlock": "A seed in good soil"},
+    {"points": 30, "name": "Sprout", "unlock": "First leaves"},
+    {"points": 100, "name": "Seedling", "unlock": "Wildflowers"},
+    {"points": 250, "name": "Sapling", "unlock": "Butterflies"},
+    {"points": 500, "name": "Young tree", "unlock": "A songbird"},
+    {"points": 900, "name": "Grove", "unlock": "A small pond"}
+  ],
+  "habits": [
+    {"id": "route_to_bus", "kind": "route_swap", "category": "travel", "label": "Take the bus instead of the {mode} on {route}",
+     "from_modes": ["cab", "car", "two_wheeler", "auto"], "to_mode": "bus", "to_factor_id": "bus_intracity"},
+    {"id": "route_to_metro", "kind": "route_swap", "category": "travel", "label": "Take the metro instead of the {mode} on {route}",
+     "from_modes": ["cab", "car"], "to_mode": "metro", "to_factor_id": "metro_india"},
+    {"id": "route_share", "kind": "route_share", "category": "travel", "label": "Share the {mode} on {route} with one more person",
+     "modes": ["cab", "car", "auto"]},
+    {"id": "route_walk_short", "kind": "route_drop_short", "category": "travel", "label": "Walk or cycle the short {mode} leg of {route}",
+     "modes": ["cab", "car", "two_wheeler", "auto"]},
+    {"id": "ac_24", "kind": "action", "category": "electricity", "label": "Keep the AC at 24 °C today", "action_id": "ac_24"},
+    {"id": "standby_off", "kind": "action", "category": "electricity", "label": "Switch off standby at the plug tonight", "action_id": "standby_off"},
+    {"id": "pressure_cooker", "kind": "action", "category": "cooking_gas", "label": "Cook with a pressure cooker and lids", "action_id": "pressure_cooker"},
+    {"id": "segregate", "kind": "action", "category": "waste", "label": "Separate dry waste for recycling", "action_id": "segregate_recycle"},
+    {"id": "compost", "kind": "action", "category": "waste", "label": "Put kitchen scraps in the compost", "action_id": "compost"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "_note": "Campus action library. Every capex, lifetime, tariff and hours/share change is an UNVERIFIED PLACEHOLDER for the demo, listed in docs/UNVERIFIED.md.",
+  "tariff_inr_per_kwh": {"value": 9.0, "quality": "unverified", "note": "Placeholder institutional tariff; replace with the campus bill's rate."},
+  "actions": [
+    {"id": "ac_6h_teaching", "label": "Cap AC at 6 h/day in classrooms, labs and offices", "effort": "Easy",
+     "description": "A timer or a rule: teaching and office ACs off after 6 hours. Server room untouched.",
+     "changes": [{"op": "set_hours", "category": "ac", "value": 6, "room_types": ["classroom", "lab", "office", "library"]}],
+     "assumptions": [{"name": "AC hours cap", "value": 6, "unit": "h/day", "note": "placeholder policy"}]},
+    {"id": "led_retrofit", "label": "Replace all fluorescent tubes with LED", "effort": "Medium", "capex_inr": 60000, "lifetime_years": 5,
+     "description": "Swap every fluorescent tube for an LED tube.",
+     "changes": [{"op": "swap_appliance", "category": "lighting", "from_appliance": "tube_fluorescent", "to_appliance": "led_tube"}],
+     "assumptions": [{"name": "Retrofit cost", "value": 60000, "unit": "₹", "note": "placeholder for ~210 tubes"},
+                     {"name": "Lifetime", "value": 5, "unit": "years", "note": "placeholder"}]},
+    {"id": "fan_discipline", "label": "Fans off in empty rooms", "effort": "Easy",
+     "description": "Class monitors switch fans off between lectures; cuts fan running time by a fifth.",
+     "changes": [{"op": "scale_hours", "category": "fan", "value": 0.8}],
+     "assumptions": [{"name": "Fan time saved", "value": 20, "unit": "%", "note": "placeholder"}]},
+    {"id": "pc_sleep", "label": "Auto-sleep for lab and office PCs", "effort": "Easy",
+     "description": "Power-management policy so idle PCs sleep; cuts PC on-time by a quarter.",
+     "changes": [{"op": "scale_hours", "category": "computing", "value": 0.75}],
+     "assumptions": [{"name": "PC on-time saved", "value": 25, "unit": "%", "note": "placeholder"}]},
+    {"id": "server_consolidate", "label": "Consolidate servers from 3 racks to 2", "effort": "Hard", "capex_inr": 150000, "lifetime_years": 5,
+     "description": "Virtualise workloads so one rack can be switched off.",
+     "changes": [{"op": "set_count", "room_id": "server", "load_id": "racks", "value": 2}],
+     "assumptions": [{"name": "Consolidation cost", "value": 150000, "unit": "₹", "note": "placeholder"},
+                     {"name": "Lifetime", "value": 5, "unit": "years", "note": "placeholder"}]},
+    {"id": "hostel_fan_timers", "label": "Fan timers in the hostel", "effort": "Medium", "capex_inr": 36000, "lifetime_years": 5,
+     "description": "Night timers on hostel fans; cuts hostel fan time by 15%.",
+     "changes": [{"op": "scale_hours", "category": "fan", "value": 0.85, "room_types": ["hostel"]}],
+     "assumptions": [{"name": "Timer cost", "value": 36000, "unit": "₹", "note": "placeholder for 120 fans"},
+                     {"name": "Hostel fan time saved", "value": 15, "unit": "%", "note": "placeholder"}]}
+  ]
+}

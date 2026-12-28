@@ -1,0 +1,161 @@
+{
+  "name": "Carbon Aura – Electricity Bill Email",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "includeSpamTrash": false,
+          "q": "=has:attachment filename:pdf {subject:bill subject:electricity subject:utility}",
+          "readStatus": "both"
+        },
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d1487e71-2ad4-4c3a-91fa-581dcd19e016",
+      "name": "Gmail Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst output = [];\n\nfor (let i = 0; i < items.length; i++) {\n  const buffer = await this.helpers.getBinaryDataBuffer(\n    i,\n    'attachment_0'\n  );\n\n  output.push({\n    json: {\n      ...items[i].json,\n      pdfBase64: buffer.toString('base64')\n    }\n  });\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d3b4f30e-cc95-4084-bbc1-522013514100",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  {\n    generationConfig: { responseMimeType: \"application/json\" },\n    contents: [\n      {\n        parts: [\n          {\n            text: \"Read this scanned electricity bill. Extract provider, billing period start date, billing period end date, consumption in kWh, and total bill amount. Return only a JSON object with keys provider, billing_period_start, billing_period_end, consumption_kwh, bill_amount. Use null for missing values. Do not guess.\"\n          },\n          {\n            inline_data: {\n              mime_type: \"application/pdf\",\n              data: $json.pdfBase64\n            }\n          }\n        ]\n      }\n    ]\n  }\n}}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "b59b6d17-7226-42d0-a99c-175252f99f7f",
+      "name": "Gemini: read the bill"
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Prepare for Carbon Aura\" (Mode: Run Once for All Items), placed after the Gemini \"HTTP Request\" node.\n// Turns Gemini's reply into the fields Carbon Aura expects and adds the Gmail message id (used to skip duplicates).\n// Bills where Gemini found neither units nor an end date are skipped.\n// It never fills in a missing value: anything Gemini could not read stays null and the user is asked in Carbon Aura.\nconst gmail = $('Gmail Trigger').all();\nconst out = [];\n\nfor (let i = 0; i < $input.all().length; i++) {\n  const reply = $input.all()[i].json;\n  const text = reply?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';\n  let fields = {};\n  try {\n    const cleaned = text.replace(/^\\s*```(?:json)?/i, '').replace(/```\\s*$/, '').trim();\n    const start = cleaned.indexOf('{');\n    const end = cleaned.lastIndexOf('}');\n    fields = JSON.parse(cleaned.slice(start, end + 1));\n  } catch (e) {\n    fields = {};\n  }\n  // Nothing usable (no units and no end date): skip it; there is nothing for Carbon Aura to review.\n  if (fields.consumption_kwh == null && fields.billing_period_end == null) continue;\n  out.push({\n    json: {\n      provider: fields.provider ?? null,\n      billing_period_start: fields.billing_period_start ?? null,\n      billing_period_end: fields.billing_period_end ?? null,\n      consumption_kwh: fields.consumption_kwh ?? null,\n      bill_amount: fields.bill_amount ?? null,\n      source: 'n8n-gmail',\n      source_ref: String(gmail[i]?.json?.id ?? ''),\n    },\n    pairedItem: { item: i },\n  });\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "7750f05b-de47-4b58-8653-31e47c91e112",
+      "name": "Prepare for Carbon Aura"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/api/ingest/electricity-bill",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "7a8eb2e9-cb5a-4420-86d6-3c9403991cb1",
+      "name": "Send to Carbon Aura"
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Gemini: read the bill",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: read the bill": {
+      "main": [
+        [
+          {
+            "node": "Prepare for Carbon Aura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare for Carbon Aura": {
+      "main": [
+        [
+          {
+            "node": "Send to Carbon Aura",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "tags": [],
+  "active": false
+}

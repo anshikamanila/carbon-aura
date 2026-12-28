@@ -1,0 +1,35 @@
+{
+  "_note": "Every wattage, duty share and the AC coefficient of performance here is an UNVERIFIED PLACEHOLDER for the demo (listed in docs/UNVERIFIED.md and flagged in the UI). Measure real equipment with a plug meter and type the watts in. Electronics parts reuse app/ai/iot.json.",
+  "ac_cop": {"value": 3.0, "quality": "unverified", "note": "Placeholder: an AC removes about 3 units of heat per unit of electricity. All electrical power used indoors ends up as heat the AC must remove."},
+  "lab_types": [
+    {"id": "cs", "label": "Computer science", "rooms": ["complab"], "equipment": [
+      {"id": "desktop", "label": "Desktop PC", "watts": 100, "count": 40, "duty": 1.0},
+      {"id": "monitor", "label": "Monitor (24 in)", "watts": 25, "count": 40, "duty": 1.0},
+      {"id": "projector", "label": "Projector", "watts": 250, "count": 1, "duty": 1.0},
+      {"id": "switch", "label": "Network switch", "watts": 40, "count": 2, "duty": 1.0}]},
+    {"id": "electronics", "label": "Electronics / IoT", "rooms": ["iotlab"], "equipment": "iot"},
+    {"id": "mech", "label": "Mechanical workshop", "rooms": [], "equipment": [
+      {"id": "lathe", "label": "Lathe", "watts": 2200, "count": 4, "duty": 0.4},
+      {"id": "mill", "label": "Milling machine", "watts": 3000, "count": 2, "duty": 0.4},
+      {"id": "drill", "label": "Drill press", "watts": 750, "count": 3, "duty": 0.3},
+      {"id": "welder", "label": "Arc welder", "watts": 5000, "count": 2, "duty": 0.2},
+      {"id": "compressor", "label": "Air compressor", "watts": 3700, "count": 1, "duty": 0.5},
+      {"id": "grinder", "label": "Bench grinder", "watts": 370, "count": 2, "duty": 0.3}]},
+    {"id": "arch", "label": "Architecture studio", "rooms": [], "equipment": [
+      {"id": "workstation", "label": "Rendering workstation", "watts": 450, "count": 12, "duty": 0.8},
+      {"id": "plotter", "label": "Large-format plotter", "watts": 200, "count": 1, "duty": 0.3},
+      {"id": "lightbox", "label": "Light table", "watts": 40, "count": 10, "duty": 0.6},
+      {"id": "laser", "label": "Laser cutter", "watts": 1200, "count": 1, "duty": 0.4}]},
+    {"id": "design", "label": "Design / fab lab", "rooms": [], "equipment": [
+      {"id": "printer3d", "label": "3D printer", "watts": 120, "count": 6, "duty": 0.8},
+      {"id": "laser", "label": "Laser cutter", "watts": 1200, "count": 1, "duty": 0.4},
+      {"id": "workstation", "label": "Design workstation", "watts": 300, "count": 15, "duty": 0.8},
+      {"id": "vinyl", "label": "Vinyl cutter", "watts": 60, "count": 1, "duty": 0.3}]},
+    {"id": "chem", "label": "Chemistry / bio lab", "rooms": [], "equipment": [
+      {"id": "fumehood", "label": "Fume hood fan", "watts": 750, "count": 4, "duty": 1.0},
+      {"id": "hotplate", "label": "Hot plate / stirrer", "watts": 600, "count": 8, "duty": 0.5},
+      {"id": "oven", "label": "Drying oven", "watts": 1500, "count": 2, "duty": 0.6},
+      {"id": "fridge", "label": "Lab refrigerator", "watts": 400, "count": 2, "duty": 0.4},
+      {"id": "autoclave", "label": "Autoclave", "watts": 2000, "count": 1, "duty": 0.3}]}
+  ]
+}

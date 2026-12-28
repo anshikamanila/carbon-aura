@@ -1,0 +1,13 @@
+{
+  "_note": "SIMULATED bills for the 'official portal' demo. Not real data and not fetched from any utility. The real portal connection is not built: utilities in India offer no public bill API, and Carbon Aura never asks for portal passwords. Listed in docs/UNVERIFIED.md.",
+  "electricity": {"provider": "BESCOM (simulated)", "bills": [
+    {"period_start": "2026-07-01", "period_end": "2026-07-31", "quantity": 118, "amount_inr": 944.0},
+    {"period_start": "2026-08-01", "period_end": "2026-08-31", "quantity": 124, "amount_inr": 992.0},
+    {"period_start": "2026-09-01", "period_end": "2026-09-30", "quantity": 131, "amount_inr": 1048.0}]},
+  "lpg": {"provider": "LPG distributor (simulated)", "bills": [
+    {"period_start": "", "period_end": "2026-08-12", "quantity": 14.2, "amount_inr": 905.0},
+    {"period_start": "", "period_end": "2026-10-06", "quantity": 14.2, "amount_inr": 905.0}]},
+  "png": {"provider": "City gas distributor (simulated)", "bills": [
+    {"period_start": "2026-07-01", "period_end": "2026-08-31", "quantity": 21.4, "amount_inr": 1112.0},
+    {"period_start": "2026-09-01", "period_end": "2026-10-31", "quantity": 19.8, "amount_inr": 1030.0}]}
+}

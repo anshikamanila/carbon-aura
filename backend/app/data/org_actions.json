@@ -1,0 +1,23 @@
+{
+  "_note": "Office/facility actions for organization mode. Same shape as actions.json so the existing rank_actions ranks them. Every percentage and cost is an UNVERIFIED PLACEHOLDER.",
+  "actions": [
+    {"id": "office_ac_hours", "label": "AC off outside office hours (timers)", "effort": "Easy",
+     "description": "Timers switch office ACs off after hours and at weekends.",
+     "changes": [{"type": "scale_electricity", "params": {"fraction": 0.12}}],
+     "assumptions": [{"name": "Electricity saved", "value": 12, "unit": "% of facility kWh", "note": "placeholder"}]},
+    {"id": "office_led", "label": "LED retrofit for the office", "effort": "Medium", "capex_inr": 120000, "lifetime_years": 5,
+     "description": "Replace remaining fluorescent fittings with LED.",
+     "changes": [{"type": "scale_electricity", "params": {"fraction": 0.06}}],
+     "assumptions": [{"name": "Electricity saved", "value": 6, "unit": "% of facility kWh", "note": "placeholder"},
+                     {"name": "Retrofit cost", "value": 120000, "unit": "₹", "note": "placeholder"},
+                     {"name": "Lifetime", "value": 5, "unit": "years", "note": "placeholder"}]},
+    {"id": "equipment_off_hours", "label": "Equipment off-hours policy (PCs, printers, pantry)", "effort": "Easy",
+     "description": "Auto-sleep and switch-off rules for equipment outside working hours.",
+     "changes": [{"type": "scale_electricity", "params": {"fraction": 0.05}}],
+     "assumptions": [{"name": "Electricity saved", "value": 5, "unit": "% of facility kWh", "note": "placeholder"}]},
+    {"id": "office_waste_segregation", "label": "Segregate wet and dry waste at source", "effort": "Easy",
+     "description": "Send dry recyclables and wet waste to processing instead of landfill.",
+     "changes": [{"type": "scale_waste", "params": {"fraction": 0.3}}],
+     "assumptions": [{"name": "Waste diverted", "value": 30, "unit": "% of waste", "note": "placeholder"}]}
+  ]
+}

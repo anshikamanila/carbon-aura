@@ -1,0 +1,164 @@
+{
+ "_note": "Short excerpts (quoted for citation) from sources the team actually opened. Page = PDF page number. Explanations may cite ONLY these.",
+ "passages": [
+  {
+   "id": "cea_table_s",
+   "source": "CEA CO2 Baseline Database User Guide v22.0 (Aug 2026)",
+   "url": "https://cea.nic.in/api/cdm-report-version/view-pdf/en/82",
+   "page": 6,
+   "tags": [
+    "electricity",
+    "grid",
+    "ac",
+    "led",
+    "standby",
+    "lights",
+    "fans"
+   ],
+   "text": "Table S: Weighted average emission factor ... of the Indian Grid for FY 2025-26 (adjusted for cross-border electricity transfers) (including RES & Captive power injection into grid), in tCO2/MWh. Average 0.675."
+  },
+  {
+   "id": "cea_method",
+   "source": "CEA CO2 Baseline Database User Guide v22.0 (Aug 2026)",
+   "url": "https://cea.nic.in/api/cdm-report-version/view-pdf/en/82",
+   "page": 18,
+   "tags": [
+    "electricity",
+    "grid",
+    "method"
+   ],
+   "text": "Weighted Average factor (Grid Emission Factor) = 1189.04 MT / 1761.28 BU = 0.675 tCO2/MWh. It is computed by dividing the total CO2 emission by net electricity generation."
+  },
+  {
+   "id": "cea_trend",
+   "source": "CEA CO2 Baseline Database User Guide v22.0 (Aug 2026), Annexure I",
+   "url": "https://cea.nic.in/api/cdm-report-version/view-pdf/en/82",
+   "page": 27,
+   "tags": [
+    "electricity",
+    "grid",
+    "trend"
+   ],
+   "text": "Weighted Average Emission Factor (Considering Renewable Energy Generation) of Indian Grid: 2023-24 0.727; 2024-25 0.710; 2025-26 0.675 tCO2/MWh."
+  },
+  {
+   "id": "ghgp_bus",
+   "source": "India GHG Program, India Specific Road Transport Emission Factors v1.0 (2015)",
+   "url": "https://indiaghgp.org/sites/default/files/Road%20Transport%20Technical%20Paper.pdf",
+   "page": 12,
+   "tags": [
+    "bus",
+    "transport",
+    "cab",
+    "commute"
+   ],
+   "text": "The calculated emission factor for bus transport is 0.015161 kg CO2/pax-km. The emission factor is not applicable to Bus Rapid Transport System (BRTS) and intercity transport."
+  },
+  {
+   "id": "ghgp_cars",
+   "source": "India GHG Program, India Specific Road Transport Emission Factors v1.0 (2015)",
+   "url": "https://indiaghgp.org/sites/default/files/Road%20Transport%20Technical%20Paper.pdf",
+   "page": 11,
+   "tags": [
+    "car",
+    "cab",
+    "transport",
+    "hatchback",
+    "share"
+   ],
+   "text": "Passenger Car: Hatchback <1400 CC Gasoline 0.130, with uplift factor 0.140 kg CO2/km. Sedan <1600 CC Gasoline 0.142, with uplift factor 0.153 kg CO2/km."
+  },
+  {
+   "id": "ghgp_2w",
+   "source": "India GHG Program, India Specific Road Transport Emission Factors v1.0 (2015)",
+   "url": "https://indiaghgp.org/sites/default/files/Road%20Transport%20Technical%20Paper.pdf",
+   "page": 11,
+   "tags": [
+    "two_wheeler",
+    "bike",
+    "motorcycle",
+    "transport",
+    "cycle"
+   ],
+   "text": "Two Wheelers: Motorcycle <125 CC 0.0290 kg CO2/km; 0.0319 kg CO2/km at 10% uplift factor."
+  },
+  {
+   "id": "ghgp_occupancy",
+   "source": "India GHG Program, India Specific Road Transport Emission Factors v1.0 (2015)",
+   "url": "https://indiaghgp.org/sites/default/files/Road%20Transport%20Technical%20Paper.pdf",
+   "page": 17,
+   "tags": [
+    "share",
+    "occupancy",
+    "cab",
+    "transport"
+   ],
+   "text": "The methodology will require inputs specific to variable factors like % occupancy, routes, etc. for passenger travel."
+  },
+  {
+   "id": "ipcc_lpg_ef",
+   "source": "IPCC 2006 Guidelines, Vol 2 Energy, Ch 1, Table 1.4",
+   "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf",
+   "page": 23,
+   "tags": [
+    "lpg",
+    "cooking",
+    "gas",
+    "fuel",
+    "pressure"
+   ],
+   "text": "Default CO2 emission factors for combustion: Liquefied Petroleum Gases 17.2 kg C/GJ, oxidation factor 1, effective CO2 emission factor 63 100 kg/TJ."
+  },
+  {
+   "id": "ipcc_lpg_ncv",
+   "source": "IPCC 2006 Guidelines, Vol 2 Energy, Ch 1, Table 1.2",
+   "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf",
+   "page": 18,
+   "tags": [
+    "lpg",
+    "cooking",
+    "gas",
+    "fuel"
+   ],
+   "text": "Default net calorific values: Liquefied Petroleum Gases 47.3 TJ/Gg."
+  },
+  {
+   "id": "oecd_metro",
+   "source": "OECD/ITF (2023), Life-Cycle Assessment of Passenger Transport: An Indian Case Study",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/08/life-cycle-assessment-of-passenger-transport_9e2ebe5e/2d11e416-en.pdf",
+   "page": 32,
+   "tags": [
+    "metro",
+    "transport",
+    "cab",
+    "commute"
+   ],
+   "text": "Metro rail achieves low life-cycle emissions when serving a high ridership. Metro rail GHG emissions per pkm: BEV - IPS 24 gCO2e."
+  },
+  {
+   "id": "oecd_ridership",
+   "source": "OECD/ITF (2023), Life-Cycle Assessment of Passenger Transport: An Indian Case Study",
+   "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/08/life-cycle-assessment-of-passenger-transport_9e2ebe5e/2d11e416-en.pdf",
+   "page": 35,
+   "tags": [
+    "metro",
+    "bus",
+    "transport"
+   ],
+   "text": "At a usage level of 6 000 phpdt their emissions per passenger-km (5 g/pkm) are lower than 3Ws (7 g/pkm), although they are higher than urban buses (2 g/pkm)."
+  },
+  {
+   "id": "desnz_landfill",
+   "source": "UK DESNZ Greenhouse gas conversion factors 2025 (condensed set), Waste disposal",
+   "url": "https://assets.publishing.service.gov.uk/media/6846a4e6d25e6f6afd4c0180/ghg-conversion-factors-2025-condensed-set.xlsx",
+   "page": null,
+   "tags": [
+    "waste",
+    "compost",
+    "recycle",
+    "landfill"
+   ],
+   "text": "Refuse, household residual waste, landfill: 497.24244 kg CO2e per tonne. Organic: food and drink waste, landfill: 700.30886 kg CO2e per tonne; composting: 8.98311."
+  }
+ ]
+}

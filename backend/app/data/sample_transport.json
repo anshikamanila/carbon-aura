@@ -1,0 +1,32 @@
+{
+  "_note": "SAMPLE inputs made up for the demo (bus counts, km, trips, riders, seats, fuel logs and fuel economy, commute shares and distances). Listed in docs/UNVERIFIED.md. Emission factors are the sourced ones in factors.json.",
+  "campus": {
+    "routes": [
+      {"id": "r1", "name": "City centre – Campus", "vehicle_type": "diesel", "vehicle_label": "50-seat diesel bus", "ownership": "owned",
+       "buses": 4, "km_per_trip": 18, "trips_per_day": 4, "days_per_month": 24, "riders_per_trip": 38, "seats": 50,
+       "logged_fuel_per_month": 1980, "schedule": "07:15, 08:30, 16:30, 17:45 · Mon–Sat", "provenance": "measured"},
+      {"id": "r2", "name": "Railway station – Campus", "vehicle_type": "diesel", "vehicle_label": "50-seat diesel bus", "ownership": "owned",
+       "buses": 2, "km_per_trip": 12, "trips_per_day": 6, "days_per_month": 24, "riders_per_trip": 30, "seats": 50,
+       "km_per_unit": 3.8, "schedule": "every 90 min, 07:00–19:00 · Mon–Sat", "provenance": "entered"},
+      {"id": "r3", "name": "Hostel shuttle", "vehicle_type": "electric", "vehicle_label": "32-seat electric bus", "ownership": "owned",
+       "buses": 1, "km_per_trip": 4, "trips_per_day": 16, "days_per_month": 26, "riders_per_trip": 22, "seats": 32,
+       "kwh_per_km": 1.1, "schedule": "every 40 min, 07:30–18:30", "provenance": "entered"}
+    ],
+    "commute": {"headcount": 2400, "working_days_per_month": 22, "provenance": "assumed",
+      "note": "Aggregated mode shares from a sample survey; college-bus riders are counted under bus routes, and the rest walk, cycle or live on campus.",
+      "modes": [
+        {"label": "two-wheeler", "factor_id": "twowheeler_motorcycle_lt125", "share": 0.3, "avg_one_way_km": 8},
+        {"label": "city bus", "factor_id": "bus_intracity", "share": 0.2, "avg_one_way_km": 10},
+        {"label": "metro", "factor_id": "metro_india", "share": 0.1, "avg_one_way_km": 12},
+        {"label": "car", "factor_id": "car_petrol_hatchback_lt1400", "share": 0.08, "avg_one_way_km": 12, "occupancy": 1.5},
+        {"label": "auto", "factor_id": "auto_cng", "share": 0.07, "avg_one_way_km": 5, "occupancy": 2}
+      ]}
+  },
+  "organization": {
+    "routes": [
+      {"id": "s1", "name": "Pune office shuttle – station loop", "vehicle_type": "diesel", "vehicle_label": "40-seat diesel bus", "ownership": "contracted",
+       "buses": 2, "km_per_trip": 22, "trips_per_day": 4, "days_per_month": 22, "riders_per_trip": 28, "seats": 40,
+       "km_per_unit": 4.0, "schedule": "08:00, 09:15, 18:00, 19:15 · Mon–Fri", "provenance": "entered"}
+    ]
+  }
+}
